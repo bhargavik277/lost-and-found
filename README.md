@@ -1,355 +1,141 @@
-CampusFind — Smart College Lost & Found Management System
+# CampusFind - Smart College Lost & Found Management System
 
 Lost. Found. Reconnected.
 
-CampusFind is a smart college lost-and-found management system designed to make reporting, matching, claiming, verification, and collection of lost items easier and more secure.
-
-The system connects students, administrators, and the Main Security Desk through a single platform. It uses a weighted smart-matching approach to identify potentially related lost and found reports while keeping final claim approval under administrative control.
-
-📌 Problem Statement
-
-In colleges, lost items are often reported through informal channels such as WhatsApp groups, classroom messages, notice boards, or word of mouth. This makes it difficult to:
-
-Find relevant lost or found reports quickly
-
-Match a lost item with the correct found item
-
-Track the status of a report or claim
-
-Verify ownership safely
-
-Coordinate item collection
-
-Maintain a proper record of recovered items
-
-CampusFind provides a centralized and structured solution for the complete lost-and-found process.
-
-💡 Proposed Solution
-
-Students report lost or found items.
-
-The system searches for potential matches.
-
-A smart matching engine calculates compatibility using item, category, location, description, and date information.
-
-Students can submit claims for matched items.
-
-Administrators review the claim and supporting evidence.
-
-Approved claims generate a secure Collection OTP.
-
-The student receives the OTP and collection instructions.
-
-The Main Security Desk receives a collection notification.
-
-Security staff verifies the OTP.
-
-The item is marked as RETURNED after successful verification.
-
-✨ Key Features
-
-👨‍🎓 Student
-
-Student registration and login
-
-Report lost and found items
-
-Add item details, location, date, time, category, and description
-
-Upload item images where applicable
-
-View personal reports and potential matches
-
-Submit claims and ownership evidence
-
-Receive claim-status notifications
-
-Receive Collection OTP after approval
-
-Track collection status
-
-🛡️ Admin
-
-Secure admin login
-
-Manage lost/found reports
-
-Review AI-assisted matches
-
-Review claim details and ownership evidence
-
-View match score and score breakdown
-
-Approve or reject claims
-
-Initiate collection workflow automatically after approval
-
-Delete duplicate or invalid reports
-
-View analytics
-
-Monitor timelines and system activity
-
-🔐 Security Desk
-
-Dedicated Security Desk access
-
-View pending collections
-
-Receive collection notifications
-
-View claimant and item information
-
-Verify Collection OTP
-
-Complete item handover
-
-View completed collections
-
-Prevent reuse of expired or already-used OTPs
-
-🤖 Smart Matching System
-
-CampusFind uses a weighted matching approach instead of relying only on exact item-name matching.
-
-Matching Factor
-
-Weight
-
-Item / Name Similarity
-
-30%
-
-Category
-
-20%
-
-Location
-
-20%
-
-Description
-
-20%
-
-Date Proximity
-
-10%
-
-Total
-
-100%
-
-Match Categories
-
-Score
-
-Result
-
-80–100%
-
-Strong Match
-
-60–79%
-
-Possible Match
-
-40–59%
-
-Weak Match
-
-0–39%
-
-Low Match
-
-Validation Rules
-
-Chronology: A found item cannot match a lost report when the found date is earlier than the lost date. Such cases are marked INVALID — Impossible Chronology.
-
-Incompatible item types: Clearly incompatible item types are rejected, reducing misleading matches. For example, earphones and mobile phones are not treated as a valid match merely because they are reported at similar locations.
-
-🔄 Complete System Workflow
-
-Student
-   │
-   ├── Report Lost / Found
-   │
-   ▼
-Smart Matching Engine
-   │
-   ▼
-Potential Match
-   │
-   ▼
-Claim Submitted
-   │
-   ▼
-Admin Review
-   │
-   ├── Reject
-   │
-   └── Approve
-          │
-          ▼
-   Collection OTP Generated
-          │
-       ┌──┴──┐
-       ▼     ▼
-    Student  Security Desk
-       │     │
-       └──┬──┘
-          ▼
-     OTP Verification
-          │
-          ▼
-      Item Returned
-
-🔐 Claim & OTP Verification
-
-CampusFind does not automatically approve a claim only because the matching score is high.
-
-Lost Report
-     ↓
-Smart Match
-     ↓
-Claim
-     ↓
-Ownership Evidence
-     ↓
-Admin Review
-     ↓
-Claim Approved
-     ↓
-Collection OTP
-     ↓
-Main Security Desk
-     ↓
-OTP Verification
-     ↓
-Item Returned
-
-The backend validates the claim status, OTP existence, expiration, usage status, correctness, and item return status.
-
-After successful verification:
-
-OTP is marked as used
-
-Item status becomes RETURNED
-
-Item is marked recovered
-
-Collection is recorded in the timeline
-
-Relevant notifications are generated
-
-👥 User Roles
-
-Role
-
-Responsibilities
-
-STUDENT
-
-Report items, view matches, submit claims, receive OTP
-
-ADMIN
-
-Manage reports, review claims, approve/reject, monitor analytics
-
-SECURITY
-
-Verify OTP and complete item collection
-
-🏗️ Technical Architecture
-
-┌──────────────────────────────────────────────┐
-│                  Frontend                    │
-│            React + Vite + Tailwind           │
-│                                              │
-│ Student Dashboard | Admin | Security Desk    │
-└──────────────────────┬───────────────────────┘
-                       │ REST API
-                       ▼
-┌──────────────────────────────────────────────┐
-│                  Backend                     │
-│                   FastAPI                    │
-│                                              │
-│ Authentication | Reports | Claims            │
-│ Matching       | Notifications | Analytics   │
-│ Timeline       | OTP Verification             │
-└──────────────────────┬───────────────────────┘
-                       │ SQLAlchemy
-                       ▼
-┌──────────────────────────────────────────────┐
-│                  Database                    │
-│       PostgreSQL (Production)                │
-│       SQLite (Local Development)             │
-└──────────────────────────────────────────────┘
-
-🛠️ Technology Stack
-
-Frontend
-
-React
-
-Vite
-
-Tailwind CSS
-
-React Router
-
-Axios
-
-Recharts
-
-Backend
-
-Python
-
-FastAPI
-
-SQLAlchemy
-
-JWT Authentication
-
-REST APIs
-
-Database
-
-PostgreSQL — production
-
-SQLite — local development/testing
-
-Matching
-
-Python-based weighted matching engine
-
-Item/name similarity
-
-Category matching
-
-Location matching
-
-Description similarity
-
-Date proximity
-
-Hard validation rules
-
-Deployment
-
-Git / GitHub
-
-Vercel — frontend
-
-Render — backend
-
-PostgreSQL — production database
-
-📁 Project Structure
-
+CampusFind is a full-stack web application for college lost-and-found work. It supports item reporting, rule-based matching, claim review, OTP-based collection verification, notifications, and item status tracking. An administrator makes the final claim decision.
+
+## Overview
+
+CampusFind gives students, administrators, and the Main Security Desk one shared system.
+
+- A student reports a lost item or a found item.
+- The system compares new reports with active reports of the opposite type.
+- The matching engine calculates a score and stores a score breakdown.
+- A student can submit a claim with ownership details.
+- An administrator reviews the claim and approves or rejects it.
+- An approved claim creates a 6-digit collection OTP.
+- The claimant can view the OTP on the Claims page.
+- The Main Security Desk verifies the OTP during handover.
+- After successful verification, the item is marked as returned.
+
+## Problem
+
+Colleges often handle lost items through messages, notice boards, or word of mouth. This makes it hard to find reports, match items, track claim status, verify ownership, and record handover.
+
+## Features
+
+### Student
+- Register and log in.
+- Report lost and found items.
+- Add item details such as name, category, location, date, and description.
+- Upload an item image when needed.
+- View personal reports and possible matches.
+- Submit a claim with proof details.
+- View claim status and notifications.
+- View or regenerate a collection OTP after claim approval.
+
+### Administrator
+- Log in as an administrator.
+- View and manage reports.
+- Review matches and score details.
+- Review claim details and ownership evidence.
+- Approve or reject claims.
+- Delete invalid or duplicate reports when needed.
+- View analytics and system activity.
+
+### Security Desk
+- Log in with the Security role.
+- View pending and completed collection records.
+- Verify a claimant's collection OTP.
+- Complete item handover.
+- View collection history.
+
+## Workflow
+
+1. A student reports a lost or found item.
+2. The system compares the report with opposite-type active reports.
+3. The system stores valid matches with a score and score breakdown.
+4. A student submits a claim for a found item.
+5. An administrator reviews the claim.
+6. If approved, the system creates a collection OTP and collection instructions.
+7. The claimant gets the OTP in the app (Claims page and notification).
+8. The Security Desk gets a collection notification. The notification does not include the OTP value.
+9. Security staff verify the OTP at the desk.
+10. After successful verification, the item status becomes `RETURNED`.
+
+## Claim and OTP Security
+
+CampusFind does not approve a claim only because the match score is high. An administrator reviews the claim first.
+
+OTP behavior in the current code:
+- The system creates a 6-digit OTP when an admin approves a claim.
+- The current code stores both a SHA-256 hash and a plaintext OTP field (`otp_plain`) so the claimant can retrieve the code.
+- The OTP expires 72 hours after it is created or regenerated.
+- The claimant can view the current OTP through the claim OTP endpoint/page.
+- The claimant or an administrator can regenerate the OTP for an approved claim that is not yet collected.
+- Security Desk staff verify the OTP during handover.
+- The backend checks claim status, OTP presence, expiration, used status, and item status before it completes handover.
+- After a correct verification, the claim OTP is marked as used and the item is marked as returned.
+
+## Matching Engine
+
+The matching engine is a rule-based weighted scorer. It is not a machine-learning prediction model.
+
+Weights:
+- Item/name similarity: 30%
+- Category: 20%
+- Location: 20%
+- Description: 20%
+- Date proximity: 10%
+
+The code also applies hard checks:
+- Chronology check: a found item cannot match a lost report when the found date is before the lost date.
+- Item-type check: clearly incompatible item types are rejected.
+
+Match labels in the code:
+- Strong Match: 80-100
+- Possible Match: 60-79
+- Weak Match: 40-59
+- Low Match: below 40
+
+The default score threshold for storing a match is 40.
+
+## Technology Stack
+
+### Frontend
+- React 18
+- Vite 5
+- Tailwind CSS 3
+- React Router DOM 6
+- Axios
+- Recharts
+- lucide-react
+
+### Backend
+- Python
+- FastAPI
+- SQLAlchemy 2
+- Pydantic 2 and pydantic-settings
+- python-jose (JWT)
+- pwdlib with Argon2
+- Uvicorn
+- Pillow
+- python-multipart
+
+### Database
+- SQLite for local development (default)
+- PostgreSQL support through `DATABASE_URL`
+
+### Testing
+- pytest
+- pytest-asyncio
+- Playwright test file exists for browser flow checks (`tests/e2e_browser_test.py`)
+
+## Project Structure
+
+```text
 lost-and-found/
-│
+├── README.md
 ├── campusfind/
 │   ├── backend/
 │   │   ├── app/
@@ -358,327 +144,173 @@ lost-and-found/
 │   │   │   ├── routes/
 │   │   │   ├── schemas/
 │   │   │   ├── services/
+│   │   │   ├── utils/
 │   │   │   └── main.py
 │   │   ├── tests/
 │   │   ├── requirements.txt
-│   │   └── ...
-│   │
+│   │   ├── .env.example
+│   │   └── seed.py
 │   └── frontend/
 │       ├── src/
 │       │   ├── components/
 │       │   ├── pages/
 │       │   ├── services/
-│       │   └── ...
+│       │   ├── store/
+│       │   └── utils/
 │       ├── package.json
-│       └── ...
-│
-└── data/
-    └── hypothetical_lost_and_found_dataset.csv
+│       └── vite.config.js
+├── data/
+└── uploads/
+```
 
-🚀 Local Setup
+## Local Setup
 
-Prerequisites
+### Prerequisites
+- Python with pip
+- Node.js and npm
+- Git
 
-Python 3.x
+### 1. Clone the repository
 
-Node.js
-
-npm
-
-Git
-
-1. Clone the repository
-
+```bash
 git clone https://github.com/bhargavik277/lost-and-found.git
 cd lost-and-found
+```
 
-2. Backend
+### 2. Backend setup
 
+```bash
 cd campusfind/backend
+python -m venv .venv
+```
+
+Activate the virtual environment:
+
+Windows (PowerShell):
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+macOS/Linux:
+```bash
+source .venv/bin/activate
+```
+
+Install dependencies and create the environment file:
+
+```bash
 pip install -r requirements.txt
+cp .env.example .env
+```
+
+On Windows PowerShell, you can also copy the file with:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Edit `.env` and set `JWT_SECRET` to a strong value.
+
+Start the backend:
+
+```bash
 uvicorn app.main:app --reload
+```
 
-Backend:
+Backend URL: `http://127.0.0.1:8000`
 
-http://127.0.0.1:8000
-
-3. Frontend
+### 3. Frontend setup
 
 Open another terminal:
 
+```bash
 cd campusfind/frontend
 npm install
 npm run dev
+```
 
-Frontend:
+Frontend URL: `http://localhost:5173`
 
-http://localhost:5173
+The Vite development server proxies API routes to `http://localhost:8000`. If you need a different backend URL, set `VITE_API_URL` in a frontend environment file (for example, `campusfind/frontend/.env.local`).
 
-⚙️ Environment Variables
+## Environment Variables
 
-Frontend:
+### Backend (`campusfind/backend/.env`)
 
-VITE_API_URL=http://127.0.0.1:8000
+| Variable | Purpose | Example / default |
+|---|---|---|
+| `DATABASE_URL` | Database connection string. | Default in code: `sqlite:///./campusfind.db` |
+| `JWT_SECRET` | Secret key used to sign JWT tokens. | Set a strong value in `.env` |
+| `JWT_ALGORITHM` | JWT signing algorithm. | `HS256` |
+| `JWT_EXPIRE_DAYS` | Token lifetime in days. | `30` |
+| `CORS_ORIGINS` | Comma-separated allowed frontend origins. | `http://localhost:5173,http://localhost:3000` |
+| `UPLOAD_DIR` | Folder for uploaded files. | `uploads` |
+| `MAX_FILE_SIZE_MB` | Maximum upload size in MB. | `5` |
 
-Backend configuration includes:
+Do not commit `.env` files or secrets.
 
-DATABASE_URL=
-JWT_SECRET=
-JWT_ALGORITHM=HS256
-JWT_EXPIRE_DAYS=30
-CORS_ORIGINS=
-UPLOAD_DIR=uploads
-MAX_FILE_SIZE_MB=5
+### Frontend
 
-Do not commit .env files or secrets to GitHub.
+| Variable | Purpose | Example |
+|---|---|---|
+| `VITE_API_URL` | Backend base URL used by Axios. | `http://127.0.0.1:8000` |
 
-👤 Demo Accounts
+## Database Initialization
 
-Student
+On backend startup, the app runs database initialization code:
+- It creates missing tables.
+- It runs startup migration checks used by the project.
+- It ensures demo users exist (admin, student, security).
+- It can seed item data from the CSV dataset when the items table is empty and the seed files are available.
 
-Email: stu001@campus.edu
-Password: STU001
-Role: STUDENT
+## Demo Accounts
 
-Admin
+The startup code creates or verifies these demo accounts:
 
-Email: admin@campusfind.edu
-Password: admin123
-Role: ADMIN
+| Role | Email | Password |
+|---|---|---|
+| Admin | `admin@campusfind.edu` | `admin123` |
+| Student | `stu001@campus.edu` | `STU001` |
+| Security | `security@campusfind.edu` | `security123` |
 
-Security Desk
+These credentials are for local demo and testing. Change them before any real use.
 
-Email: security@campusfind.edu
-Password: security123
-Role: SECURITY
+## API Documentation
 
-Demo credentials are for project demonstration/testing and should be changed before real-world use.
+When the backend is running, FastAPI provides:
+- Swagger UI: `http://127.0.0.1:8000/docs`
+- ReDoc: `http://127.0.0.1:8000/redoc`
+- Health check: `http://127.0.0.1:8000/health`
 
-🧪 Testing
+## Testing
 
-Run backend tests:
+Run backend tests without the browser flow test:
 
+```bash
 cd campusfind/backend
-pytest
+pytest --ignore=tests/e2e_browser_test.py
+```
 
-The test suite covers important workflows including:
-
-Matching validation
-
-Impossible chronology
-
-Incompatible item types
-
-Claim workflow
-
-Admin approval
-
-Admin-only deletion
-
-Timeline behavior
-
-Item return status
-
-Collection workflow
+The `tests/` folder includes tests for matching, claims, admin actions, security desk flow, database initialization, and related workflows. The `e2e_browser_test.py` file is a browser-flow test. It needs Playwright plus running frontend and backend servers.
 
 Build the frontend:
 
+```bash
 cd campusfind/frontend
 npm run build
+```
 
-📊 Dataset
+## Screenshots
 
-The project includes a hypothetical lost-and-found dataset for testing, demonstration, and analytics.
+Screenshots are not included in this repository yet. Add real application screenshots later and place them in a `docs/screenshots/` folder before linking them from this README.
 
-Fields include:
+## Limitations
 
-Student ID
+- This project is a college project implementation.
+- The matching engine uses rules and text similarity, not machine learning.
+- Notification delivery is in-app.
+- The repository does not include a production deployment guide in this README.
 
-Item Name
+## License
 
-Category
-
-Location
-
-Date Reported
-
-Time Reported
-
-Report Type
-
-Recovered
-
-Search Method
-
-Difficulty
-
-System Usefulness
-
-Preferred Feature
-
-Days to Recovery
-
-Status
-
-The dataset is hypothetical and does not represent real student records.
-
-📈 Analytics
-
-The admin dashboard provides system-level information such as:
-
-Total reported items
-
-Returned/recovered items
-
-Pending claims
-
-User information
-
-Claim activity
-
-Other supported system statistics
-
-🔔 Notification System
-
-Important events generate notifications.
-
-Student example
-
-CLAIM APPROVED
-
-Your claim for 'keys' has been approved!
-
-Collection OTP: 220506
-
-Please visit the Main Security Desk to collect your item.
-
-Security Desk example
-
-NEW COLLECTION REQUEST
-
-A collection request for 'keys' has been approved.
-
-Claimant: Student
-Student ID: STU001
-
-Verify the student's Collection OTP at the Main Security Desk.
-
-The Security Desk notification should not expose the student's OTP.
-
-🕒 Timeline
-
-Important actions are recorded through the item/claim timeline:
-
-Item Reported
-      ↓
-Potential Match Found
-      ↓
-Claim Submitted
-      ↓
-Claim Approved
-      ↓
-Collection OTP Generated
-      ↓
-Item Collected
-      ↓
-Item Returned
-
-This provides traceability for the item lifecycle.
-
-🔒 Security Considerations
-
-CampusFind includes:
-
-JWT-based authentication
-
-Role-based access control
-
-Admin-only sensitive operations
-
-Protected Security Desk endpoints
-
-Backend OTP verification
-
-OTP expiration
-
-Prevention of OTP reuse
-
-Ownership evidence review
-
-No automatic claim approval based only on match score
-
-Impossible-date validation
-
-Incompatible-item validation
-
-Environment-based secrets
-
-🌱 Future Scope
-
-Mobile application
-
-Email/SMS notifications
-
-QR-based item collection
-
-College ID integration
-
-Advanced semantic matching
-
-Image-based item similarity
-
-Computer vision for item images
-
-Multi-campus support
-
-Real-time notifications
-
-Security Desk QR/OTP scanning
-
-Advanced analytics and reporting
-
-Detailed audit logs
-
-🎯 Project Impact
-
-Faster: Centralized reporting and matching reduce the effort needed to search for lost items.
-
-More Organized: Lost and found records are maintained in one platform.
-
-More Reliable: Smart matching and validation reduce irrelevant matches.
-
-More Secure: Claims are reviewed before collection and OTP verification protects the handover.
-
-More Transparent: Notifications and timelines make the status of each report visible.
-
-📸 Screenshots
-
-Recommended screenshot folder:
-
-docs/
-├── student-dashboard.png
-├── report-lost.png
-├── report-found.png
-├── matches.png
-├── admin-dashboard.png
-├── admin-claims.png
-├── security-dashboard.png
-└── otp-verification.png
-
-Add screenshots using:
-
-![Student Dashboard](docs/student-dashboard.png)
-
-👩‍💻 Contributor
-
-Bhargavi Keche
-
-CampusFind — Smart College Lost & Found Management System
-
-📄 License
-
-This project was developed as a college academic/project implementation.
-
-⭐ CampusFind
-
-Lost. Found. Reconnected.
+No `LICENSE` file or explicit license declaration was found in this repository. The owner should choose and add a license before publishing or sharing the project.
