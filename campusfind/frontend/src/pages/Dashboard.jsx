@@ -66,7 +66,7 @@ export default function Dashboard() {
   return (
     <div className="space-y-8 animate-fade-in pb-12">
       {/* Welcome Banner */}
-      <div className="card reveal bg-gradient-to-r from-navy-800 via-indigo-950/40 to-navy-800 border-slate-700/80 p-8 relative overflow-hidden">
+      <div className="card bg-gradient-to-r from-navy-800 via-indigo-950/40 to-navy-800 border-slate-700/80 p-8 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
           <div>
@@ -100,20 +100,20 @@ export default function Dashboard() {
 
       {/* KPI Stats Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-        <div className="card reveal delay-1 p-5 border-slate-700/60 bg-navy-800 interactive-lift">
+        <div className="card p-5 border-slate-700/60 bg-navy-800">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-400">My Reports</span>
-            <div className="p-2 rounded-xl bg-indigo-600/20 text-indigo-400 transition-transform duration-300 group-hover:scale-110">
+            <div className="p-2 rounded-xl bg-indigo-600/20 text-indigo-400">
               <Layers className="w-4 h-4" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-2xl sm:text-3xl font-black text-white count-emphasis"><CountUp value={myItems.length} /></span>
+            <span className="text-2xl sm:text-3xl font-black text-white">{myItems.length}</span>
             <span className="text-xs text-slate-400 font-medium">({lostCount} lost, {foundCount} found)</span>
           </div>
         </div>
 
-        <div className="card reveal delay-2 p-5 border-slate-700/60 bg-navy-800 interactive-lift">
+        <div className="card p-5 border-slate-700/60 bg-navy-800">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-400">AI Match Leads</span>
             <div className="p-2 rounded-xl bg-amber-500/20 text-amber-400">
@@ -121,12 +121,12 @@ export default function Dashboard() {
             </div>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-2xl sm:text-3xl font-black text-amber-400 count-emphasis"><CountUp value={matches.length} /></span>
+            <span className="text-2xl sm:text-3xl font-black text-amber-400">{matches.length}</span>
             <span className="text-xs text-slate-400 font-medium">potential matches</span>
           </div>
         </div>
 
-        <div className="card reveal delay-3 p-5 border-slate-700/60 bg-navy-800 interactive-lift">
+        <div className="card p-5 border-slate-700/60 bg-navy-800">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-400">Pending Claims</span>
             <div className="p-2 rounded-xl bg-purple-500/20 text-purple-400">
@@ -134,12 +134,12 @@ export default function Dashboard() {
             </div>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-2xl sm:text-3xl font-black text-purple-400 count-emphasis"><CountUp value={pendingClaims} /></span>
+            <span className="text-2xl sm:text-3xl font-black text-purple-400">{pendingClaims}</span>
             <span className="text-xs text-slate-400 font-medium">under review</span>
           </div>
         </div>
 
-        <div className="card reveal delay-4 p-5 border-slate-700/60 bg-navy-800 interactive-lift">
+        <div className="card p-5 border-slate-700/60 bg-navy-800">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-400">Notifications</span>
             <div className="p-2 rounded-xl bg-rose-500/20 text-rose-400">
@@ -147,7 +147,7 @@ export default function Dashboard() {
             </div>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-2xl sm:text-3xl font-black text-rose-400 count-emphasis"><CountUp value={unreadNotifs} /></span>
+            <span className="text-2xl sm:text-3xl font-black text-rose-400">{unreadNotifs}</span>
             <span className="text-xs text-slate-400 font-medium">unread alerts</span>
           </div>
         </div>
@@ -240,7 +240,7 @@ export default function Dashboard() {
                 {notifications.slice(0, 4).map((notif) => (
                   <div
                     key={notif.id}
-                    className={`p-3 rounded-xl border text-xs space-y-1 transition-all duration-300 hover:-translate-y-0.5 ${
+                    className={`p-3 rounded-xl border text-xs space-y-1 transition-colors ${
                       notif.is_read
                         ? 'bg-slate-850 border-slate-750 text-slate-400'
                         : 'bg-indigo-950/30 border-indigo-500/30 text-slate-200'
